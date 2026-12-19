@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NanoCode | Mini Task Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;font-family:'Inter',system-ui,sans-serif}
+body{margin:0;background:#070B14;color:#fff;min-height:100vh;padding:20px}
+body:before{content:'';position:fixed;inset:0;background:radial-gradient(600px 300px at 20% 0%,rgba(59,130,246,.25),transparent),radial-gradient(600px 300px at 90% 20%,rgba(168,85,247,.25),transparent);pointer-events:none}
+.container{max-width:1050px;margin:auto;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:30px;font-weight:800;letter-spacing:-1px}
+.logo span{background:linear-gradient(90deg,#3B82F6,#A855F7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.badge-me{background:#1E293B;border:1px solid #334155;padding:8px 14px;border-radius:20px;font-size:13px;color:#CBD5E1}
+.subtitle{color:#94A3B8;margin:6px 0 20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stat{background:rgba(30,41,59,.85);backdrop-filter:blur(10px);border:1px solid #334155;padding:18px;border-radius:16px;display:flex;justify-content:space-between;align-items:center}
+.stat small{color:#94A3B8;display:block;margin-bottom:4px}
+.stat b{font-size:30px}
+.stat .icon{font-size:26px;width:48px;height:48px;display:grid;place-items:center;border-radius:12px}
+.blue .icon{background:#1D4ED8}.green .icon{background:#15803D}.orange .icon{background:#B45309}
+.grid{display:grid;grid-template-columns:360px 1fr;gap:18px;margin-top:18px;align-items:start}
+.card{background:#111827;border:1px solid #1F2937;padding:18px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.card h3{margin:0 0 14px}
+label{font-size:12px;color:#94A3B8;display:block;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:12px 13px;border-radius:11px;border:1px solid #334155;background:#0F172A;color:#fff;outline:none;font-size:14px}
+input:focus,select:focus,textarea:focus{border-color:#3B82F6;box-shadow:0 0 0 3px rgba(59,130,246,.2)}
+textarea{resize:vertical;min-height:70px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-main{width:100%;margin-top:16px;padding:13px;border:0;border-radius:12px;background:linear-gradient(90deg,#3B82F6,#A855F7);color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.btn-main:hover{opacity:.9}
+.btn-ghost{background:#1F2937;color:#fff;border:1px solid #334155;padding:10px 14px;border-radius:10px;cursor:pointer}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.toolbar input{flex:1;min-width:180px;margin:0}
+.toolbar select{width:160px;margin:0}
+.task{background:#1E293B;border:1px solid #334155;padding:16px;border-radius:16px;margin-bottom:12px;display:flex;justify-content:space-between;gap:12px}
+.task.completed{opacity:.65;border-color:#22C55E}
+.task h4{margin:0;font-size:16px}
+.task p{color:#94A3B8;font-size:13px;margin:6px 0 10px;line-height:1.5}
+.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{font-size:11px;padding:5px 10px;border-radius:20px;font-weight:700}
+.p-High{background:#FEE2E2;color:#DC2626}.p-Medium{background:#FEF3C7;color:#D97706}.p-Low{background:#DCFCE7;color:#15803D}
+.s-Pending{background:#334155}.s-InProgress{background:#DBEAFE;color:#1D4ED8}.s-Completed{background:#DCFCE7;color:#15803D}
+.actions{display:flex;gap:6px;flex-shrink:0}
+.actions button{border:0;padding:8px 11px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700;color:#fff}
+.b-edit{background:#334155}.b-del{background:#DC2626}.b-done{background:#16A34A}
+.empty{text-align:center;padding:50px 20px;color:#94A3B8;background:#111827;border:1px dashed #334155;border-radius:16px}
+.empty b{color:#fff;font-size:18px;display:block;margin-bottom:6px}
+.progress{height:8px;background:#1F2937;border-radius:20px;overflow:hidden;margin-top:10px}
+.progress div{height:100%;background:linear-gradient(90deg,#3B82F6,#A855F7);transition:.3s}
+.footer{text-align:center;color:#64748B;font-size:12px;margin:20px 0}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.task{flex-direction:column}.toolbar select{width:100%}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top">
+    <div class="logo">Nano<span>Code</span> <span style="font-size:14px;color:#94A3B8;font-weight:600">• Task Manager</span></div>
+    <div class="badge-me">👨‍💻 Moaz Atia Nasr Eldien Mahmud</div>
+  </div>
+  <p class="subtitle">Small Details, Big Websites — Manage your tasks like a pro.</p>
+
+  <div class="stats">
+    <div class="stat blue"><div><small>Total Tasks</small><b id="total">0</b></div><div class="icon">📋</div></div>
+    <div class="stat green"><div><small>Completed</small><b id="completed">0</b></div><div class="icon">✅</div></div>
+    <div class="stat orange"><div><small>In Progress</small><b id="inprogress">0</b></div><div class="icon">⏳</div></div>
+  </div>
+  <div class="progress"><div id="progressBar" style="width:0%"></div></div>
+
+  <div class="grid">
+    <div class="card">
+      <h3 id="formTitle">➕ Add New Task</h3>
+      <label>Task Title *</label><input id="title" placeholder="e.g. Build Portfolio Website">
+      <label>Description</label><textarea id="desc" placeholder="Write details..."></textarea>
+      <div class="row">
+        <div><label>Priority</label><select id="priority"><option>Low</option><option>Medium</option><option>High</option></select></div>
+        <div><label>Status</label><select id="status"><option>Pending</option><option>In Progress</option><option>Completed</option></select></div>
+      </div>
+      <label>Due Date</label><input id="due" type="date">
+      <button class="btn-main" onclick="saveTask()" id="saveBtn">Add Task →</button>
+      <button class="btn-ghost" onclick="cancelEdit()" id="cancelBtn" style="display:none;width:100%;margin-top:8px">Cancel Edit</button>
+    </div>
+
+    <div>
+      <div class="toolbar">
+        <input id="search" placeholder="🔍 Search by title..." oninput="render()">
+        <select id="filterStatus" onchange="render()"><option value="">All Status</option><option>Pending</option><option>In Progress</option><option>Completed</option></select>
+        <select id="filterPriority" onchange="render()"><option value="">All Priority</option><option>Low</option><option>Medium</option><option>High</option></select>
+      </div>
+      <div id="list"></div>
+    </div>
+  </div>
+  <p class="footer">Built by Moaz Atia • NanoCode © 2026 • Data saved in your browser (LocalStorage)</p>
+</div>
+
+<script>
+let tasks = JSON.parse(localStorage.getItem('nanocode_tasks') || '[]');
+let editId = null;
+const $ = id => document.getElementById(id);
+
+function saveTask(){
+  let title = $('title').value.trim();
+  if(!title) return alert('Please enter task title');
+  let task = {id: editId || Date.now(), title, desc: $('desc').value.trim(), priority: $('priority').value, status: $('status').value, due: $('due').value};
+  if(editId) tasks = tasks.map(t => t.id === editId ? task : t);
+  else tasks.unshift(task);
+  editId = null;
+  $('saveBtn').innerText = 'Add Task →'; $('formTitle').innerText = '➕ Add New Task'; $('cancelBtn').style.display='none';
+  persist(); clearForm();
+}
+function persist(){ localStorage.setItem('nanocode_tasks', JSON.stringify(tasks)); render(); }
+function clearForm(){ $('title').value=''; $('desc').value=''; $('due').value=''; $('priority').value='Low'; $('status').value='Pending'; }
+function cancelEdit(){ editId=null; clearForm(); $('saveBtn').innerText='Add Task →'; $('formTitle').innerText='➕ Add New Task'; $('cancelBtn').style.display='none'; }
+function editTask(id){
+  let t = tasks.find(x=>x.id===id); editId=id;
+  $('title').value=t.title; $('desc').value=t.desc; $('priority').value=t.priority; $('status').value=t.status; $('due').value=t.due;
+  $('saveBtn').innerText='Update Task ✓'; $('formTitle').innerText='✏️ Edit Task'; $('cancelBtn').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function deleteTask(id){
+  if(!confirm('Are you sure you want to delete this task?')) return;
+  tasks = tasks.filter(t=>t.id!==id); persist();
+}
+function toggleDone(id){
+  let t = tasks.find(x=>x.id===id);
+  t.status = t.status==='Completed' ? 'Pending' : 'Completed';
+  persist();
+}
+function render(){
+  let s = $('search').value.toLowerCase(), fs=$('filterStatus').value, fp=$('filterPriority').value;
+  let filtered = tasks.filter(t => (!s||t.title.toLowerCase().includes(s)) && (!fs||t.status===fs) && (!fp||t.priority===fp));
+  $('total').innerText = tasks.length;
+  $('completed').innerText = tasks.filter(t=>t.status==='Completed').length;
+  $('inprogress').innerText = tasks.filter(t=>t.status==='In Progress').length;
+  let pct = tasks.length ? Math.round(tasks.filter(t=>t.status==='Completed').length/tasks.length*100) : 0;
+  $('progressBar').style.width = pct+'%';
+  if(!filtered.length){
+    $('list').innerHTML = `<div class="empty"><b>${tasks.length? 'No tasks match your filter 🔍' : 'No tasks yet ✨'}</b>${tasks.length? 'Try changing search or filters' : 'Add your first task from the left side'}</div>`;
+    return;
+  }
+  $('list').innerHTML = filtered.map(t=>`
+    <div class="task ${t.status==='Completed'?'completed':''}">
+      <div>
+        <h4>${t.title} ${t.status==='Completed'?'✅':''}</h4>
+        <p>${t.desc || 'No description'}</p>
+        <div class="meta">
+          <span class="pill p-${t.priority}">${t.priority} Priority</span>
+          <span class="pill s-${t.status.replace(' ','')}">${t.status}</span>
+          <span style="font-size:12px;color:#94A3B8">📅 ${t.due || 'No due date'}</span>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="b-done" onclick="toggleDone(${t.id})">${t.status==='Completed'?'Undo':'Done'}</button>
+        <button class="b-edit" onclick="editTask(${t.id})">Edit</button>
+        <button class="b-del" onclick="deleteTask(${t.id})">Delete</button>
+      </div>
+    </div>`).join('');
+}
+render();
+</script>
+</body>
+</html>
